@@ -2,7 +2,7 @@ import { SERVICE_MODE, type ServiceName } from '@/config/services';
 import type { Env } from '@/lib/env';
 import { activeModes, buildServices, liveBlocker, services } from '@/services';
 
-const NAMES: ServiceName[] = ['auth', 'purchases', 'ai', 'monitoring', 'analytics'];
+const NAMES: ServiceName[] = ['auth', 'purchases', 'ai', 'monitoring', 'analytics', 'requests'];
 
 const EMPTY_ENV: Env = {
   supabaseUrl: undefined,
@@ -29,6 +29,7 @@ describe('service registry', () => {
       ai: 'mock',
       monitoring: 'mock',
       analytics: 'mock',
+      requests: 'mock',
     });
   });
 
@@ -61,6 +62,7 @@ describe('service registry', () => {
     const env = { ...EMPTY_ENV, supabaseUrl: 'https://example.test', supabaseAnonKey: 'anon' };
     expect(liveBlocker('auth', { env, platform: 'ios', expoGo: true })).toBeNull();
     expect(liveBlocker('ai', { env, platform: 'ios', expoGo: true })).toBeNull();
+    expect(liveBlocker('requests', { env, platform: 'ios', expoGo: true })).toBeNull();
   });
 
   it('falls back to mock when a live implementation throws on start', () => {

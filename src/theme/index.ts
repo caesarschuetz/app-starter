@@ -4,20 +4,29 @@
  */
 import { useColorScheme } from 'react-native';
 
+// Place brand: warm paper, near-black ink, one blue, gold only for money.
 const palette = {
-  brand: '#1F6FEB',
-  brandDark: '#4C8DF6',
+  brand: '#1E5BFF',
+  brandDark: '#5B87FF',
+  brandSoft: '#E8EEFF',
+  brandSoftDark: '#18213D',
+  gold: '#B8922F',
+  goldDark: '#D9B455',
   white: '#FFFFFF',
-  black: '#0B0D10',
-  gray50: '#F6F7F9',
-  gray100: '#ECEEF1',
-  gray200: '#DADDE2',
-  gray400: '#9AA1AC',
-  gray600: '#5C6370',
-  gray800: '#23272E',
-  gray900: '#16191E',
+  paper: '#FAFAF7',
+  ink: '#111111',
+  night: '#0C0D0F',
+  gray100: '#EFEFEA',
+  gray200: '#E2E2DC',
+  gray400: '#9A9C97',
+  gray600: '#5F625D',
+  gray800: '#26282B',
+  gray900: '#17181B',
+  bubble: '#ECECEE',
+  bubbleDark: '#24262A',
   red: '#D93F3F',
-  green: '#1F9D55',
+  green: '#1F8A50',
+  greenDark: '#3DBA75',
 };
 
 export type ColorTokens = {
@@ -28,42 +37,55 @@ export type ColorTokens = {
   textMuted: string;
   primary: string;
   onPrimary: string;
+  /** Tinted background behind primary-colored content (chips, icons, selected states). */
+  primarySoft: string;
+  /** Money amounts only. */
+  money: string;
+  /** Incoming chat bubble (Max). Outgoing bubbles use `primary`. */
+  bubble: string;
   danger: string;
   success: string;
 };
 
 const light: ColorTokens = {
-  background: palette.gray50,
+  background: palette.paper,
   surface: palette.white,
   border: palette.gray200,
-  text: palette.black,
+  text: palette.ink,
   textMuted: palette.gray600,
   primary: palette.brand,
   onPrimary: palette.white,
+  primarySoft: palette.brandSoft,
+  money: palette.gold,
+  bubble: palette.bubble,
   danger: palette.red,
   success: palette.green,
 };
 
 const dark: ColorTokens = {
-  background: palette.black,
+  background: palette.night,
   surface: palette.gray900,
   border: palette.gray800,
-  text: palette.gray50,
+  text: palette.paper,
   textMuted: palette.gray400,
   primary: palette.brandDark,
   onPrimary: palette.white,
+  primarySoft: palette.brandSoftDark,
+  money: palette.goldDark,
+  bubble: palette.bubbleDark,
   danger: palette.red,
-  success: palette.green,
+  success: palette.greenDark,
 };
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { sm: 6, md: 10, lg: 16, pill: 999 } as const;
+export const radius = { sm: 6, md: 12, lg: 20, pill: 999 } as const;
 
 // System font by default. To use a custom font, load it with expo-font and set `family`.
 export const typography = {
   family: undefined as string | undefined,
-  title: { fontSize: 28, fontWeight: '700' as const, lineHeight: 34 },
+  display: { fontSize: 34, fontWeight: '800' as const, lineHeight: 40, letterSpacing: -0.6 },
+  title: { fontSize: 28, fontWeight: '700' as const, lineHeight: 34, letterSpacing: -0.3 },
   heading: { fontSize: 20, fontWeight: '600' as const, lineHeight: 26 },
   body: { fontSize: 16, fontWeight: '400' as const, lineHeight: 22 },
   label: { fontSize: 14, fontWeight: '500' as const, lineHeight: 18 },

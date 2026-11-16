@@ -31,11 +31,11 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: t('tabs.home'), tabBarIcon: icon('home-outline') }}
+        options={{ title: t('tabs.home'), tabBarIcon: icon('grid-outline') }}
       />
       <Tabs.Screen
         name="ai"
-        options={{ title: t('tabs.ai'), tabBarIcon: icon('chatbubble-outline') }}
+        options={{ title: t('tabs.ai'), tabBarIcon: icon('chatbubble-ellipses-outline') }}
       />
       <Tabs.Screen
         name="settings"

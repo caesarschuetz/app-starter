@@ -12,4 +12,5 @@ export interface StorageService {
 export const StorageKeys = {
   onboardingDone: 'onboardingDone',
   language: 'language',
+  requests: 'requests',
 } as const;

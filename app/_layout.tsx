@@ -33,6 +33,8 @@ function RootLayout() {
                 <Stack.Screen name="onboarding" />
                 <Stack.Screen name="login" />
                 <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="event/[id]" />
+                <Stack.Screen name="request/[id]" />
                 <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
               </Stack>
             </PurchasesProvider>

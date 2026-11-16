@@ -16,6 +16,7 @@
  *
  * Recommended order: auth -> ai -> purchases -> monitoring -> analytics.
  * Note: 'ai' live needs 'auth' live too (the edge function checks the user's login).
+ * Same for 'requests' (rows belong to the signed-in user, migration 0002_requests.sql).
  */
 export const SERVICE_MODE = {
   auth: 'mock',
@@ -23,6 +24,7 @@ export const SERVICE_MODE = {
   ai: 'mock',
   monitoring: 'mock',
   analytics: 'mock',
+  requests: 'mock',
 } as const;
 
 export type ServiceName = keyof typeof SERVICE_MODE;

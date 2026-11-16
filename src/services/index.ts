@@ -24,6 +24,8 @@ import { createMockMonitoring } from './monitoring/mock';
 import type { MonitoringService } from './monitoring/types';
 import { createMockPurchases } from './purchases/mock';
 import type { PurchasesService } from './purchases/types';
+import { createMockRequests } from './requests/mock';
+import type { RequestsService } from './requests/types';
 import { createMockStorage } from './storage/mock';
 import type { StorageService } from './storage/types';
 
@@ -33,6 +35,7 @@ export type Services = {
   ai: AiService;
   monitoring: MonitoringService;
   analytics: AnalyticsService;
+  requests: RequestsService;
   /** Device-only helpers: no account or keys, so they are not in the central switch. */
   storage: StorageService;
   haptics: HapticsService;
@@ -62,6 +65,7 @@ export function liveBlocker(
   switch (name) {
     case 'auth':
     case 'ai':
+    case 'requests':
       return supabaseMissing;
     case 'purchases': {
       if (platform === 'web') return 'RevenueCat does not run on web';
@@ -85,6 +89,7 @@ const liveFactories = {
   ai: () => require('./ai/live').createLiveAi() as AiService,
   monitoring: () => require('./monitoring/live').createLiveMonitoring() as MonitoringService,
   analytics: () => require('./analytics/live').createLiveAnalytics() as AnalyticsService,
+  requests: () => require('./requests/live').createLiveRequests() as RequestsService,
 };
 const createLiveStorage = () => require('./storage/live').createLiveStorage() as StorageService;
 const createLiveHaptics = () => require('./haptics/live').createLiveHaptics() as HapticsService;
@@ -111,6 +116,7 @@ export function buildServices(overrides: Partial<BuildContext> = {}): Services {
     ai: createMockAi,
     monitoring: createMockMonitoring,
     analytics: createMockAnalytics,
+    requests: () => createMockRequests(storage),
   };
 
   function pick<K extends ServiceName>(name: K): ReturnType<(typeof mocks)[K]> {
@@ -137,6 +143,7 @@ export function buildServices(overrides: Partial<BuildContext> = {}): Services {
     ai: pick('ai'),
     monitoring: pick('monitoring'),
     analytics: pick('analytics'),
+    requests: pick('requests'),
     storage,
     haptics,
   };
@@ -152,10 +159,12 @@ export function activeModes(s: Services = services): Record<ServiceName, Service
     ai: s.ai.mode,
     monitoring: s.monitoring.mode,
     analytics: s.analytics.mode,
+    requests: s.requests.mode,
   };
 }
 
 export { StorageKeys } from './storage/types';
 export type { AuthSession, AuthUser } from './auth/types';
 export type { PurchasePackage } from './purchases/types';
+export type { PlaceRequest, RequestAnswer } from './requests/types';
 export type { AnalyticsEvents } from './analytics/types';

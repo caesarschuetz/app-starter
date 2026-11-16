@@ -12,6 +12,8 @@ export type AnalyticsEvents = {
   paywall_viewed: undefined;
   purchase_completed: { package_id: string };
   ai_prompt_sent: { length: number };
+  life_event_opened: { event_id: string };
+  request_created: { event_id: string; price_usd: number };
   test_event: undefined;
 };
 

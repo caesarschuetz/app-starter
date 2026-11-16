@@ -35,7 +35,7 @@ describe('i18n', () => {
   });
 
   it('fills placeholders', () => {
-    expect(translate('en', 'home.itemTitle', { n: 3 })).toBe('Item 3');
-    expect(translate('de', 'home.itemTitle', { n: 3 })).toBe('Eintrag 3');
+    expect(translate('en', 'home.stepOf', { current: 2, total: 4 })).toBe('Step 2 of 4');
+    expect(translate('de', 'home.stepOf', { current: 2, total: 4 })).toBe('Schritt 2 von 4');
   });
 });

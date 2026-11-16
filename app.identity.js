@@ -5,7 +5,7 @@
 /** @type {{ name: string; slug: string; scheme: string; iosBundleIdentifier: string; androidPackage: string; version: string; brandColor: string; backgroundColor: string }} */
 const identity = {
   // Display name under the app icon
-  name: process.env.APP_NAME || 'App Starter',
+  name: process.env.APP_NAME || 'Place',
   // URL-safe project name (used by Expo / EAS)
   slug: process.env.APP_SLUG || 'app-starter',
   // Deep link scheme: appstarter://
@@ -16,8 +16,8 @@ const identity = {
   // Marketing version shown in the stores
   version: '1.0.0',
   // Used for splash screen and Android adaptive icon background. Keep in sync with src/theme.
-  brandColor: '#1F6FEB',
-  backgroundColor: '#FFFFFF',
+  brandColor: '#1E5BFF',
+  backgroundColor: '#FAFAF7',
 };
 
 module.exports = identity;

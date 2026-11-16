@@ -7,7 +7,8 @@ export const MOCK_AI_DELAY_MS = 600;
 export function mockAnswer(prompt: string): string {
   const preview = prompt.trim().slice(0, 80);
   return (
-    `This is a mock answer. Turn on the AI service in src/config/services.ts to get real responses.\n\n` +
+    `Hi, I am Max. In this demo I cannot answer open questions yet. ` +
+    `Pick a moment on the Place tab and I will show you how we handle it.\n\n` +
     `You asked: "${preview}"`
   );
 }

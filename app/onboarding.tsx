@@ -1,16 +1,18 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { IconBadge } from '@/components/place';
 import { Button, Screen, Text } from '@/components/ui';
 import { useI18n } from '@/contexts/LanguageContext';
+import type { IconName } from '@/features/lifeEvents/catalog';
 import type { TranslationKey } from '@/i18n';
 import { services, StorageKeys } from '@/services';
 import { useTheme } from '@/theme';
 
-const PAGES: { title: TranslationKey; body: TranslationKey }[] = [
-  { title: 'onboarding.page1Title', body: 'onboarding.page1Body' },
-  { title: 'onboarding.page2Title', body: 'onboarding.page2Body' },
-  { title: 'onboarding.page3Title', body: 'onboarding.page3Body' },
+const PAGES: { icon: IconName; title: TranslationKey; body: TranslationKey }[] = [
+  { icon: 'sparkles-outline', title: 'onboarding.page1Title', body: 'onboarding.page1Body' },
+  { icon: 'chatbubbles-outline', title: 'onboarding.page2Title', body: 'onboarding.page2Body' },
+  { icon: 'checkmark-done-outline', title: 'onboarding.page3Title', body: 'onboarding.page3Body' },
 ];
 
 export default function Onboarding() {
@@ -30,7 +32,10 @@ export default function Onboarding() {
   return (
     <Screen>
       <View style={{ flex: 1, justifyContent: 'center', gap: spacing.md }}>
-        <Text variant="title">{t(page.title)}</Text>
+        <IconBadge name={page.icon} size={76} />
+        <Text variant="display" style={{ marginTop: spacing.md }}>
+          {t(page.title)}
+        </Text>
         <Text muted>{t(page.body)}</Text>
       </View>
 
