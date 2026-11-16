@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, Tabs } from 'expo-router';
+import type { ColorValue } from 'react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/contexts/LanguageContext';
 import { useTheme } from '@/theme';
@@ -7,8 +8,10 @@ import { useTheme } from '@/theme';
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 function icon(name: IconName) {
-  function TabIcon({ color, size }: { color: string; size: number }) {
-    return <Ionicons name={name} color={color} size={size} />;
+  function TabIcon({ color, size }: { color: ColorValue; size: number }) {
+    return (
+      <Ionicons name={name} color={typeof color === 'string' ? color : undefined} size={size} />
+    );
   }
   return TabIcon;
 }

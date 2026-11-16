@@ -113,4 +113,4 @@ app-starter/
 ## Troubleshooting
 
 - **QR code does not connect:** phone and computer must be on the same Wi-Fi. Otherwise run `npx expo start --tunnel`.
-- **"Incompatible SDK" / "Project is incompatible with this version of Expo Go":** each Expo Go app supports only one SDK, and this project is on **SDK 54**. Either use an Expo Go build that matches SDK 54, or upgrade the project with `npx expo install expo@latest --fix`, then run `npx expo-doctor`.
+- **"Incompatible SDK" / "Project is incompatible with this version of Expo Go":** each Expo Go app supports only one SDK, and this project is on **SDK 58**. Either use an Expo Go build that matches SDK 58, or upgrade the project with `npx expo install expo@latest --fix`, then run `npx expo-doctor`.

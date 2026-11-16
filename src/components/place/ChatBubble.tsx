@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Text } from '../ui/Text';
@@ -12,7 +12,7 @@ export type ChatBubbleProps = {
 /** One chat message. Max's bubbles sit left in gray, the user's sit right in blue. */
 export function ChatBubble({ from, text, children }: ChatBubbleProps) {
   const { colors, radius, spacing } = useTheme();
-  const appear = useRef(new Animated.Value(0)).current;
+  const [appear] = useState(() => new Animated.Value(0));
   const mine = from === 'me';
 
   useEffect(() => {
@@ -50,7 +50,7 @@ export function ChatBubble({ from, text, children }: ChatBubbleProps) {
 /** Three pulsing dots while Max "types". */
 export function TypingBubble() {
   const { colors, radius, spacing } = useTheme();
-  const pulse = useRef(new Animated.Value(0)).current;
+  const [pulse] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     const loop = Animated.loop(

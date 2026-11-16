@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChatBubble, MaxHeader, ReplyChips, StepList, TypingBubble } from '@/components/place';
 import { Button, Card, Text } from '@/components/ui';
@@ -34,9 +34,10 @@ export default function EventScreen() {
 function Conversation({ event }: { event: LifeEvent }) {
   const { t } = useI18n();
   const { colors, spacing, radius } = useTheme();
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
   const [answers, setAnswers] = useState<string[]>([]);
-  const [typing, setTyping] = useState(true);
+  // Index of the last message Max has finished typing; -1 = still typing the first one.
+  const [revealed, setRevealed] = useState(-1);
   const [sending, setSending] = useState(false);
   const [created, setCreated] = useState<PlaceRequest | null>(null);
 
@@ -48,9 +49,10 @@ function Conversation({ event }: { event: LifeEvent }) {
   }, [event.id]);
 
   // Max "types" before every new message.
+  const typing = revealed !== answers.length;
   useEffect(() => {
-    setTyping(true);
-    const timer = setTimeout(() => setTyping(false), TYPING_MS);
+    const step = answers.length;
+    const timer = setTimeout(() => setRevealed(step), TYPING_MS);
     return () => clearTimeout(timer);
   }, [answers.length]);
 
