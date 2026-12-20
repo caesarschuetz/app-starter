@@ -8,12 +8,12 @@ Guidelines for Claude Code when working in this repository.
 Do these steps in order. One command per step. Do not skip any.
 
 1. Not cloned yet? Run `git clone https://github.com/caesarschuetz/app-starter && cd app-starter`.
-2. Run `node -v` (needs **Node 20.19.4 or newer, e.g. Node 22 LTS**) and `git --version`. If either is missing or too old, tell the user to install Node LTS from nodejs.org (and Git from git-scm.com), then **stop**.
+2. Run `node -v` (needs **Node 22.13 or newer, e.g. Node 22/24 LTS**) and `git --version`. If either is missing or too old, tell the user to install Node LTS from nodejs.org (and Git from git-scm.com), then **stop**.
 3. Run `npm install`.
 4. Do **not** create `.env` and do **not** ask for any keys. All services run in mock mode (`src/config/services.ts`).
 5. Run `npm run check` (typecheck, lint, tests). Change nothing unless it fails.
 6. Run `npx expo start`. If the phone cannot connect (different network, firewall), run `npx expo start --tunnel` instead.
-7. Tell the user: install the **Expo Go** app, scan the QR code (iPhone: camera app; Android: inside Expo Go), the app opens. If Expo Go says "incompatible SDK" / "project is incompatible with this version of Expo Go": this project is on **Expo SDK 54**, so they need an Expo Go build that supports SDK 54 (see README, Troubleshooting).
+7. Tell the user: install the **Expo Go** app, scan the QR code (iPhone: camera app; Android: inside Expo Go), the app opens. If Expo Go says "incompatible SDK" / "project is incompatible with this version of Expo Go": this project is on **Expo SDK 58**, so they need an Expo Go build that supports SDK 58 (see README, Troubleshooting).
 8. Offer next steps: rename the app in `app.identity.js`, change colors in `src/theme/index.ts`, build a first feature.
 
 ---
@@ -22,7 +22,7 @@ Do these steps in order. One command per step. Do not skip any.
 
 **[Describe your app here]** – what it does, for whom, and its main features.
 
-Built with **React Native + Expo (SDK 54)** for iOS and Android, from the app-starter template.
+Built with **React Native + Expo (SDK 58)** for iOS and Android, from the app-starter template.
 Integrations (each behind the central service switch, mock by default): **Supabase** (auth, database, edge functions), **RevenueCat** (purchases), **Sentry** (monitoring), **Amplitude** (analytics), an **AI** edge function (Gemini).
 
 ---
@@ -292,9 +292,9 @@ Läuft automatisch bei jedem Pull Request und jedem Push auf `main`:
 
 ---
 
-## 📦 Tech-Stack-Constraints (Expo SDK 54)
+## 📦 Tech-Stack-Constraints (Expo SDK 58)
 
-- **Expo SDK 54, React Native 0.81, React 19.1, expo-router 6, Node ≥ 20.19.4.** Versionen nur über `npx expo install <paket>` hinzufügen (wählt die SDK-54-kompatible Version); prüfen mit `npx expo install --check` und `npx expo-doctor`.
+- **Expo SDK 58, React Native 0.88, React 19.3, expo-router 58, Node ≥ 22.13 (or 24.3+).** Versionen nur über `npx expo install <paket>` hinzufügen (wählt die SDK-58-kompatible Version); prüfen mit `npx expo install --check` und `npx expo-doctor`.
 - **Expo Go** unterstützt nur Module aus dem Expo SDK. Native Pakete wie `react-native-purchases` → nur lazy in `live.ts` laden und im Development Build testen.
 - **Android Edge-to-Edge ist Pflicht** (`edgeToEdgeEnabled`): Inhalte laufen unter Status- und Navigationsleiste.
   - Abstände über `Screen` (`src/components/ui/Screen.tsx`, nutzt `SafeAreaView` aus `react-native-safe-area-context`) oder `useSafeAreaInsets()`.
@@ -303,6 +303,8 @@ Läuft automatisch bei jedem Pull Request und jedem Push auf `main`:
 - **Dark Mode:** `userInterfaceStyle: "automatic"`; Farben folgen dem System über `useTheme()`. `expo-system-ui` muss installiert bleiben.
 - **expo-localization:** `getLocales()[0]` verwenden (`locale`/`region` gibt es nicht mehr).
 - **expo-file-system:** Import aus `'expo-file-system/legacy'`, falls die alte API gebraucht wird.
+- **TypeScript 6** lädt globale Typen nicht mehr automatisch: `tsconfig.json` listet sie in `compilerOptions.types` (`jest`, `node`). Neues globales Typpaket → dort eintragen.
+- `expo-doctor`: `@amplitude/analytics-react-native` ist in `package.json` → `expo.doctor.reactNativeDirectoryCheck.exclude` (läuft über die New-Architecture-Interop, nur als „untested“ markiert).
 - `metro.config.js` nutzt `getSentryExpoConfig` – nicht auf `withSentryConfig` zurückstellen.
 
 ---

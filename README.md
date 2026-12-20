@@ -5,7 +5,7 @@ Every backend (auth, purchases, AI, monitoring, analytics) runs in **mock mode**
 
 ## Prerequisites
 
-- **Node.js LTS** (20.19.4 or newer, Node 22 LTS recommended), from [nodejs.org](https://nodejs.org)
+- **Node.js LTS** (22.13.0 or newer, Node 22 LTS recommended), from [nodejs.org](https://nodejs.org)
 - **Git**, from [git-scm.com](https://git-scm.com)
 - The **Expo Go** app on your phone ([iOS](https://apps.apple.com/app/expo-go/id982107779) / [Android](https://play.google.com/store/apps/details?id=host.exp.exponent))
 - Optional: [Claude Code](https://claude.com/claude-code) to build features with AI
@@ -113,4 +113,4 @@ app-starter/
 ## Troubleshooting
 
 - **QR code does not connect:** phone and computer must be on the same Wi-Fi. Otherwise run `npx expo start --tunnel`.
-- **"Incompatible SDK" / "Project is incompatible with this version of Expo Go":** each Expo Go app supports only one SDK, and this project is on **SDK 54**. Either use an Expo Go build that matches SDK 54, or upgrade the project with `npx expo install expo@latest --fix`, then run `npx expo-doctor`.
+- **"Incompatible SDK" / "Project is incompatible with this version of Expo Go":** each Expo Go app supports only one SDK, and this project is on **SDK 58**. Either use an Expo Go build that matches SDK 58, or upgrade the project with `npx expo install expo@latest --fix`, then run `npx expo-doctor`.
