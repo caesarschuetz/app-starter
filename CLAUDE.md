@@ -305,6 +305,7 @@ Läuft automatisch bei jedem Pull Request und jedem Push auf `main`:
 - **expo-file-system:** Import aus `'expo-file-system/legacy'`, falls die alte API gebraucht wird.
 - **TypeScript 6** lädt globale Typen nicht mehr automatisch: `tsconfig.json` listet sie in `compilerOptions.types` (`jest`, `node`). Neues globales Typpaket → dort eintragen.
 - `expo-doctor`: `@amplitude/analytics-react-native` ist in `package.json` → `expo.doctor.reactNativeDirectoryCheck.exclude` (läuft über die New-Architecture-Interop, nur als „untested“ markiert).
+- **RevenueCat:** `react-native-purchases` ist auf `~11.1.1` gepinnt. 12.x braucht den Pod `PurchasesHybridCommon` 21.x, der nicht auf CocoaPods trunk liegt → iOS-Build scheitert bei `pod install`. Erst hochziehen, wenn der Pod verfügbar ist.
 - `metro.config.js` nutzt `getSentryExpoConfig` – nicht auf `withSentryConfig` zurückstellen.
 
 ---
